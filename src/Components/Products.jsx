@@ -32,9 +32,10 @@ function Products({ data, handleCart, cartItems }) {
               </div>
             </div>
             <button
-              className="uppercase bg-indigo-500 rounded p-2 text-sm text-white disabled:bg-gray-300"
+              className={`uppercase rounded p-2 text-sm text-white ${
+                cartItems.includes(card) ? "bg-gray-300" : "bg-indigo-500"
+              }`}
               onClick={() => handleCart(card)}
-              disabled={cartItems.includes(card)}
             >
               {cartItems.includes(card) ? "Added to Cart" : "Add To Cart"}
             </button>
